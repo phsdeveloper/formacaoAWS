@@ -1,0 +1,2 @@
+PROJETO="BIA - Formacao AWS"
+AMBIENTE=$1
