@@ -61,10 +61,17 @@ function executar_com_load() {
     else
         printf "\r\033[K%s ${VERMELHO}[FALHOU - código %d]${RESET}\n" "$prefixo" "$status"
         if [ -s "$log_erro" ]; then
-            echo "   ↳ Detalhe: $(cat "$log_erro")"
+            echo "      ↳ Detalhe: $(cat "$log_erro")"
         fi
     fi
 
     rm -f "$log_erro"
     return $status
+}
+
+Acessar_diretorio_Trabalho() {
+    sleep 2
+    cd .. || { echo "Falha no cd .." >&2; return 1; }
+    cd bia/client || { echo "Falha no cd bia/client" >&2; return 1; }
+    pwd
 }

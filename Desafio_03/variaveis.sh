@@ -1,2 +1,6 @@
 PROJETO="BIA - Formacao AWS"
-AMBIENTE=$1
+BUCKET_NAME="formacao-aws-fundamentais-bia"
+API_URL=$1
+AMBIENTE=${2:-PRD}
+Diretorio_Trabalho=""
+AWS_PROFILE="formacaoawstemp"
