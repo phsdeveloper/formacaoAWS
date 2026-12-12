@@ -9,7 +9,7 @@ cd ..
 cd bia/client
 npm install --legacy-peer-deps
 echo $(pwd)
-VITE_API_URL=http://localhost:3001 npm run build
+VITE_API_URL=$API_URL npm run build
 echo "Build concluído"
 }
 ###############################################################################
