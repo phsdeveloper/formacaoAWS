@@ -1,4 +1,4 @@
-# Descobre o diretório onde o deploy.sh está localizado (funciona mesmo rodando de outra pasta)
+
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 source "$SCRIPT_DIR/Helpers/Common_Functions.sh"
@@ -15,9 +15,8 @@ function SyncToS3() {
         echo "Pasta build não encontrada no diretório: $(pwd)" >&2
         return 1
     fi
-
-    # echo "Diretório atual: $(pwd)"
-    aws s3 sync ./build/ "s3://${BUCKET_NAME}/" --profile "$AWS_PROFILE"
+    
+    aws s3 sync ./build/ s3://${BUCKET_NAME}/ --profile $AWS_PROFILE --delete
 }
 
 # Documentação da função main_S3:
